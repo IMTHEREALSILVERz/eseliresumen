@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astraluna — Capítulo</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:       #1a1410;
+    --ink-light: #3a2e26;
+    --paper:     #f5f0e8;
+    --paper-dark:#ede5d4;
+    --gold:      #8b6914;
+    --gold-light:#c9a84c;
+    --rule:      #c4a882;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #2a2018;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+    font-family: 'EB Garamond', Georgia, serif;
+  }
+
+  .book-wrap {
+    max-width: 780px;
+    width: 100%;
+    background: var(--paper);
+    box-shadow:
+      -6px 0 18px rgba(0,0,0,0.4),
+      6px 0 18px rgba(0,0,0,0.4),
+      0 8px 32px rgba(0,0,0,0.5),
+      inset 6px 0 14px rgba(0,0,0,0.08),
+      inset -2px 0 8px rgba(0,0,0,0.04);
+    padding: 80px 100px 100px;
+    position: relative;
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
+  }
+
+  /* Spine shadow */
+  .book-wrap::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 22px;
+    background: linear-gradient(to right, rgba(0,0,0,0.18), transparent);
+    pointer-events: none;
+  }
+
+  /* Texture overlay */
+  .book-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='1' cy='1' r='0.4' fill='%23000' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ---- HEADER ---- */
+  .chapter-header {
+    text-align: center;
+    margin-bottom: 52px;
+    padding-bottom: 36px;
+    position: relative;
+  }
+
+  .chapter-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .chapter-title {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--gold-light);
+    font-size: 18px;
+  }
+  .ornament-line {
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rule));
+  }
+  .ornament-line.right {
+    background: linear-gradient(to left, transparent, var(--rule));
+  }
+
+  /* ---- SECTIONS ---- */
+  .section {
+    margin-bottom: 44px;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-title::before,
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    opacity: 0.6;
+  }
+
+  /* ---- PARAGRAPHS ---- */
+  p {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.85;
+    color: var(--ink);
+    text-align: justify;
+    margin-bottom: 0;
+    hyphens: auto;
+  }
+
+  .section p + p {
+    text-indent: 2.2em;
+  }
+
+  /* First paragraph of section: drop cap */
+  .section > p:first-of-type::first-letter {
+    font-family: 'Cinzel', serif;
+    font-size: 4.2em;
+    font-weight: 600;
+    color: var(--gold);
+    float: left;
+    line-height: 0.78;
+    margin-right: 6px;
+    margin-top: 8px;
+    padding: 0 2px;
+  }
+
+  /* Proper names — styled with small caps via font-variant */
+  .name {
+    font-variant: small-caps;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  /* Locations */
+  .place {
+    font-style: italic;
+  }
+
+  /* Emphasis / titles */
+  .title-entity {
+    font-family: 'Cinzel', serif;
+    font-size: 0.92em;
+    letter-spacing: 1px;
+    color: var(--ink-light);
+  }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 36px 0;
+    gap: 10px;
+    color: var(--gold-light);
+    font-size: 14px;
+    opacity: 0.7;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ---- FOOTER ---- */
+  .chapter-footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+  .chapter-footer span {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* Page number */
+  .page-num {
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    color: var(--ink-light);
+    opacity: 0.5;
+    margin-top: 10px;
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    .book-wrap { padding: 50px 36px 60px; }
+    p { font-size: 16px; }
+    .chapter-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<article class="book-wrap">
+
+  <!-- HEADER -->
+  <header class="chapter-header">
+    <span class="chapter-label">Astraluna &nbsp;·&nbsp; Libro Segundo</span>
+    <h1 class="chapter-title">El Vacío y Sus Hijos</h1>
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      ✦
+      <div class="ornament-line right"></div>
+    </div>
+  </header>
+
+  <!-- SECCIÓN 1 -->
+  <section class="section">
+    <div class="section-title">Phobos · El Soberano · Catherine</div>
+
+    <p>Nos vamos a ubicar poco después de la batalla de <span class="place">Rodras</span>, en donde participó <span class="name">Esekiel</span> y en donde se dio la alianza con <span class="place">Sunthseli</span> y <span class="place">Rodras</span>. Cerca, de cuando el grupo de <span class="name">Ceres</span> estaba en contra de <span class="name">Narnia</span>.</p>
+
+    <p>Por parte de <span class="name">Kyutomo</span>, este se separó para sellar un poder perdido de <span class="name">Maledictus</span>, junto a <span class="title-entity">Grimorie Noir</span>. Luchando contra éste, y trayendo por culpa de sus poderes, a un Dios perdido: <span class="name">Meissa Caelis</span>.</p>
+
+    <p>En ese periodo, ya el grupo estaba luchando contra <span class="name">Narnia</span>. Y en otro plano, <span class="name">Noctis</span> fue expulsado al <span class="place">Limbo</span>.</p>
+
+    <p><span class="name">Kyutomo</span> tardó meses en salir a <span class="place">Phobos</span>.</p>
+
+    <p>Cuando <span class="name">Kyutomo</span> estaba fuera —y que de paso selló el poder que evitaba su máximo poder— <span class="title-entity">El Soberano</span> pudo actuar finalmente en <span class="place">Phobos</span>. Dándole uso a su única hija biológica, <span class="name">Catherine</span>.</p>
+
+    <p><span class="title-entity">El Soberano</span> conversó con <span class="name">Meissa Caelis</span>, y este último, desconociendo la naturaleza de <span class="title-entity">El Soberano</span>, le dijo que aquellos que nacieron como Dioses alter debían obtener un cuerpo perfecto, un receptáculo que pudiese absorber su poder y usarlo. Ubicando un lugar prohibido de <span class="place">Phobos</span>: <span class="place">Mythoria</span>, una montaña gigante, mágica y desconocida, bloqueada por una barrera que requería una llave —llave que simple y llanamente era <em>poder</em>, mucho poder.</p>
+
+    <p>Y aquí fue en donde <span class="name">Catherine</span> relució. Porque en una semana, fue absorbiendo la esencia de <span class="place">Phobos</span>; matando lentamente a todos y eliminándolos en simple materia que <span class="title-entity">El Soberano</span> fue absorbiendo, hasta el punto en el que <span class="place">Phobos</span> se volvió aquella ciudad de color completamente blanco.</p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- SECCIÓN 2 -->
+  <section class="section">
+    <div class="section-title">Yoshida · Hiroto · Mythoria</div>
+
+    <p>En otro lado, en la semana en la que se habló del evento de <span class="name">Catherine</span>, se encontraban tres personas en un viejo taller: <span class="name">Yoshida Cooper</span>, un samurai ronin de un clan que ya no existe, heredero de la Divinidad de la muerte y ex de <span class="name">Joni</span>; <span class="name">Nery</span>, su amiga y compañera de aventuras, una elfa androide; y un recién llegado, <span class="name">Hiroto</span>, que al igual que <span class="name">Yoshida</span>, era miembro de ese clan, solo que se fue del mismo cuando vio que todo estaba en el caos.</p>
+
+    <p><span class="name">Yoshida</span> e <span class="name">Hiroto</span> pertenecían al mismo clan de <span class="name">Mitsuyo</span> y <span class="name">Miyuki</span>. Fueron las decisiones de <span class="name">Mitsuyo</span> la razón de la eliminación total del clan, mientras que <span class="name">Miyuki</span> fue la razón de la muerte del padre de <span class="name">Hiroto</span> —usando los poderes de <span class="title-entity">El Soberano</span>. Los tres se encaminaron a subir hacia <span class="place">Mythoria</span>, logrando entrar gracias a que <span class="title-entity">El Soberano</span> abrió las barreras. Llevando a la situación actual: ellos luchando contra el transformado <span class="name">Cosmo</span>, que era <span class="title-entity">El Soberano</span>.</p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- SECCIÓN 3 -->
+  <section class="section">
+    <div class="section-title">Phobos · Kyutomo · El Restaurante de Keeler</div>
+
+    <p>Regresando a <span class="place">Phobos</span>, <span class="name">Kyutomo</span> y <span class="name">Catherine</span> estuvieron muchos días vagando, sin encontrar rastros de vida o alguna forma de escapar, hasta que encontraron la única luz de aquella noche: el restaurante de <span class="name">Keeler</span>. Siendo este el único edificio y ser vivo original de <span class="place">Phobos</span> que sobrevivió de la masacre de <span class="name">Catherine</span> —influenciada por <span class="title-entity">El Soberano</span>—, llevando al agrupamiento y a la situación actual.</p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- SECCIÓN 4 -->
+  <section class="section">
+    <div class="section-title">El Limbo · Noctis · Xam</div>
+
+    <p>Nos metemos de lleno al <span class="place">Limbo</span>; una dimensión que conecta todas las dimensiones de <span class="place">Astraluna</span>, en donde se encontraba <span class="name">Noctis</span>.</p>
+
+    <p><span class="name">Noctis</span> encontró a un misterioso hombre, que se llamó a sí mismo <span class="name">Xam</span>. Este le dio a entender que no podía irse del <span class="place">Limbo</span> si no sacrificaba algo. Y <span class="name">Noctis</span> sacrificó sus poderes: con la ayuda de <span class="name">Xam</span>, se convirtió en un cazador del <span class="place">Limbo</span>. Y ahora sí, podía marcharse.</p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- SECCIÓN 5 -->
+  <section class="section">
+    <div class="section-title">Astra · El Vacío · Los Oscuros</div>
+
+    <p>Viajando varios kilómetros, nos encontramos en <span class="place">Astra</span>. Precisamente, en el subterráneo de <span class="place">Astra</span>: <span class="title-entity">El Vacío</span>.</p>
+
+    <p>Aquí el grupo era conformado por <span class="name">Star</span>, <span class="name">Yoru</span>, <span class="name">White</span> y <span class="name">Mana</span>, recibiendo la ayuda de <span class="name">Meissa Caelis</span> para luchar contra el receptáculo del vacío, <span class="name">Seirai Stellaris</span>, verdadero Dios de <span class="place">Astra</span>. Lo derrotaron, y con él, destruyeron el sello. El problema fue que ese sello <em>evitaba</em> que el vacío se expandiera sin control. Y esto se vio en <span class="place">Sunthseli</span>: toda la región cayó en el caos absoluto por <span class="title-entity">El Vacío</span>, y no solamente ahí; todas las personas alrededor del mundo habían empezado a desaparecer sin razón.</p>
+
+    <p>Ahí fue cuando, al liberarse el vacío, ocurrió la reaparición de <span class="title-entity">Los Oscuros</span>. Aquellos que comandaban y lideraban el planeta antes de la devastación que dio lugar a <span class="place">Astraluna</span>, ahora <em>mutados</em> por el vacío.</p>
+
+    <p>Naciendo así dos entidades; una proveniente al vacío original de <span class="place">Astraluna</span>, y otra, al vacío de otro mundo: <span class="name">Mørke</span> y <span class="name">Vitalic</span>. Siendo casi, dos caras de la misma moneda.</p>
+
+    <p>Con el primero fue el rey del vacío, aquel hombre que actuó como antagonista a lo largo de toda la historia de <span class="place">Eseli</span>, y que por culpa del grupo que destruyó el sello había regresado: <span class="name">Oberon Vortirgern</span>, el que le dio a luz y lo bautizó como el erudito del primer pecado. Un ser con potencial infinito, ya que puede devorar las almas y obtener todo sobre estas —energía, poderes, características—. Fue <span class="name">Oberon</span> el que le dio la bienvenida a <span class="title-entity">Los Oscuros</span>, a la hipotética región del vacío. Habiendo solo unos pocos, dieron pie a su objetivo, mientras que la misión de <span class="name">Mørke</span> era devorar todo lo que quisiera. Y eso hizo.</p>
+
+    <p>Se dirigió a <span class="place">Phobos</span>, en una guerra secundaria que estaba teniendo lugar en <span class="place">Sunthseli</span>, y mató y devoró a los soldados de ambos mandos.</p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- SECCIÓN 6 -->
+  <section class="section">
+    <div class="section-title">Hell · Azrael · Gale</div>
+
+    <p>En otra cara cerca de esa guerra, había dos demonios: los únicos dos demonios aparte de <span class="name">Maledictus</span>. Buscando la forma de liberarlo, a ciegas, como simples perros siguiendo las órdenes de su dueño. Y dieron con <span class="name">Mørke</span>.</p>
+
+    <p>La demonio más fuerte se llamaba <span class="name">Hell</span>, la mano derecha de <span class="name">Maledictus</span>: la verduga del infierno. Y el demonio que creaba el armamento de los demonios, <span class="name">Azrael</span>. Lucharon contra <span class="name">Mørke</span>; fue <span class="name">Hell</span> la que lo humilló y lo puso en su lugar, obligándole a huir. Pero <span class="name">Hell</span> quedó contaminada por el caos, por una versión aún peor que <span class="title-entity">El Vacío</span>. Y justo cuando estaba por morir, <span class="name">Azrael</span> absorbió gran parte del vacío para salvarla; cayó inconsciente.</p>
+
+    <p>Pero, por suerte, una bruja que ya había dejado de ser novata, <span class="name">Gale</span>, los encontró. Después de equilibrar a ambos para que no murieran, se disculpó en nombre de toda la humanidad, por todo lo que los humanos le hicieron a los demonios hasta el punto de casi extinguirlos. Y al perdonarse mutuamente, los llevó a la base de <span class="place">Sunthseli</span>, lugar donde se encontraba el viejo <span class="name">Ezekiel</span>, para hablar.</p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- SECCIÓN 7 -->
+  <section class="section">
+    <div class="section-title">Vitalic · Xam · Yam · Ezekiel</div>
+
+    <p>Ya hablamos de <span class="name">Mørke</span>, el primer nacido del vacío de este planeta. Ahora falta <span class="name">Vitalic</span>: el ser del vacío, nacido de otro mundo.</p>
+
+    <p>Despertando en un ambiente completamente agresivo, puesto que apareció dentro del vacío de <span class="place">Astraluna</span>, todo el vacío estaba tratando de eliminarlo al considerarlo una amenaza. Un caballero oscuro, con una enorme espada larga, una armadura completamente negra y un aura voraz lo estaba enfrentando. Y en un momento crítico, había aparecido un hombre místico: <span class="name">Xam</span>, personaje anteriormente mencionado. Logrando expulsar al caballero de la zona y saliendo junto a <span class="name">Vitalic</span> a la superficie. Pero al dejar el vacío, <span class="name">Xam</span> había desaparecido.</p>
+
+    <p>Lo que quedó detrás de él fue una mujer bajita, con dientes colmilludos y cascarrabias, que lo amenazó por ser una entidad del vacío. Pero terminaron llegando a un acuerdo al darse a saber que <span class="name">Vitalic</span> no era de este mundo. <span class="name">Yam</span> era la mano derecha de <span class="name">Esekiel</span>, una espadachín de renombre de <span class="place">Sunthseli</span>, y por ende, fueron hacia el lugar para hablar con el líder <span class="name">Ezekiel</span>.</p>
+
+    <p>Este les explicó la situación: de cómo, por culpa de un grupo de Dioses —los que estaban dentro del vacío—, el sello que resguardaba la plaga ya no estaba, y que quedaba poco tiempo para <span class="place">Sunthseli</span> y no mucho para el mundo. Así que, copiando una vieja técnica, <span class="name">Ezekiel</span> los encaminó hacia el vacío; un enorme portal que conectaba la superficie con el vacío, con la misión de entrar en el <em>mundo oscuro</em> —lugar espejo al mundo original—, y destruir la fuente oscura.</p>
+
+    <p>Se metieron en aquella garganta portal y empezaron a caer al vacío. Se toparon con aquel guerrero que estaba en el <span class="place">Limbo</span>, <span class="name">Noctis</span>. Los tres se reunieron en el mundo oscuro y se aventuraron. Era como un mundo de hadas, en el cual dieron con el rey del bosque, <span class="name">Oberon</span>: un príncipe de cuentos, muy puro y tonto, el cual les explicó un poco sobre la historia del mundo oscuro. Después de un largo viaje, se demostró que <span class="name">Oberon</span> los engañó. Viéndose en una lucha contra él, mostrando la verdadera cara del mundo oscuro. Estando ahora con la reina del propio mundo oscuro.</p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- SECCIÓN 8 -->
+  <section class="section">
+    <div class="section-title">Mørke · La Academia · Faith y Acres</div>
+
+    <p><span class="name">Mørke</span>, abandonado en la oscuridad tratando de recuperar sus heridas, fue visitado por <span class="name">Oberon Vortirgern</span>; teniendo ahora una misión mucho más clara: entrar en la academia de <span class="place">Astraluna</span> y devorar a todos los que estaban ahí dentro. Puesto que una vez que la academia abre sus puertas, las debe mantener cerradas todo un año. Suficiente tiempo para esa misión. Así que aprovechó el ingreso de los nuevos profesores y alumnos, usando una habilidad de doppelgänger —usar el cuerpo de un estudiante que devoró— para camuflarse.</p>
+
+    <p>Ahí, los dos estudiantes más recientes eran <span class="name">Faith</span>, un estudiante del extranjero, lo último que quedó de su familia, siendo él la esperanza de su propio pasado; y <span class="name">Acres</span>, un joven <em>renacido</em>: un tipo de personas muy escasas, que decidieron obtener un poder absoluto con el precio de perder su memoria, su identidad, con el precio de perderse a sí mismos. Siendo ambos muy amigos. Quedaba entonces la pregunta: ¿qué pasó con el viejo <span class="name">Acres</span>, que lo llevó a tomar esa decisión?</p>
+
+    <p>En su parte, <span class="name">Mørke</span> aguardaba con una pequeña muñeca —una muñeca mágica que no tenía realmente alma—, esperando el momento oportuno de devorar al más mínimo ser vivo dentro de la academia.</p>
+  </section>
+
+  <div class="divider">· · ·</div>
+
+  <!-- SECCIÓN 9 -->
+  <section class="section">
+    <div class="section-title">Sunthseli · Cowvel · Demiurgo</div>
+
+    <p>Y una última vez en <span class="place">Sunthseli</span>, cuando <span class="name">Hell</span> y <span class="name">Azrael</span> estaban hablando con <span class="name">Ezekiel</span>. Recibieron una visita: eran dos personas. Una joven viajera de otro mundo, <span class="name">Cowvel</span>, y un hombre que venía del vacío, el cual tomó la forma de aquel caballero que era parte de <span class="title-entity">Los Oscuros</span>. Siendo <span class="name">Hell</span> la que va a detenerlo. Puesto que el mismo hombre del vacío, <span class="name">Demiurgo</span>, era amigo de <span class="name">Cowvel</span>.</p>
+
+    <p>Y así, va este capítulo.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="chapter-footer">
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      ✦
+      <div class="ornament-line right"></div>
+    </div>
+    <span style="margin-top:20px; display:block;">Astraluna</span>
+    <span class="page-num">— fin del capítulo —</span>
+  </footer>
+
+</article>
+</body>
+</html>
